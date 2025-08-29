@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import logo_hss from "../assets/Hansol_logo.svg";
+import logo_hss from "../assets/Hansol_Logo.svg";
 import { Link, NavLink } from "react-router-dom";
 
 const Header = () => {
