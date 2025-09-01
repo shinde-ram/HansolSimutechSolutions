@@ -11,8 +11,8 @@ const Header = () => {
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
     { name: "Industries", path: "/industries" },
-    { name: "About", path: "/about" },
-    { name: "Contact", path: "/contact" }
+    { name: "About", path: "/aboutus" },
+    { name: "Contact", path: "/contactus" }
   ];
 
   // Handle scroll effect for header background
@@ -51,9 +51,9 @@ const Header = () => {
                 <img 
                   src={logo_hss} 
                   alt="Hansol Logo" 
-                  className="h-12 w-auto transition-transform duration-300 group-hover:scale-105" 
+                  className="h-12 w-auto transition-transform duration-300 " 
                 />
-                <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-xl "></div>
               </div>
               <span className="text-2xl font-bold bg-gradient-to-r from-blue-700 to-blue-900 bg-clip-text text-transparent tracking-wide">
                 Hansol Simutech
@@ -83,8 +83,8 @@ const Header = () => {
 
             {/* Desktop CTA */}
             <div className="hidden md:block">
-              <button className="relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 rounded-full font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 group">
-                <span className="relative z-10">Get Quote</span>
+              <button className="relative overflow-hidden bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-3 rounded-full font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 group">
+                <span className="relative z-10">Whatsapp</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-700 to-blue-800 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
               </button>
             </div>
@@ -140,8 +140,8 @@ const Header = () => {
               ))}
               
               <div className="pt-4 border-t border-gray-200 mt-4">
-                <button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 rounded-full font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
-                  Get Quote
+                <button className="w-full bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-3 rounded-full font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                  Whatsapp
                 </button>
               </div>
             </div>

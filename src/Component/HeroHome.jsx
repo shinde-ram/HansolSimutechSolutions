@@ -13,7 +13,7 @@ const HeroHome = () => {
   }, []);
 
   return (
-    <section className="relative flex flex-col lg:flex-row items-center justify-center overflow-hidden bg-gray-50 px-6 sm:px-12 lg:px-24 h-[85vh] border-b-4 border-blue-900">
+    <section className="relative flex flex-col lg:flex-row items-center justify-center overflow-hidden bg-gray-50 px-6 sm:px-12 lg:px-24 h-[90vh] border-b-4 border-blue-900">
 
       {/* Left Text Panel */}
       <div className="relative w-full lg:w-7/12 flex flex-col justify-center items-start text-left space-y-4">

@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
-import { CheckCircle, Phone, Mail, Calendar, ArrowRight } from 'lucide-react';
+import {
+  Phone, Mail, MapPin, Clock, Send, User, MessageSquare,
+  Building, Calendar, Video, CheckCircle, ArrowRight,
+  Shield, Globe, ChevronDown, Briefcase, Star
+} from 'lucide-react';
 
 const ProjectForm = () => {
   const [formData, setFormData] = useState({
@@ -10,119 +14,122 @@ const ProjectForm = () => {
     message: ''
   });
 
-  const handleFormChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+   const [activeOffice, setActiveOffice] = useState(0);
+
+  // const handleFormChange = (e) => {
+  //   setFormData({
+  //     ...formData,
+  //     [e.target.name]: e.target.value
+  //   });
+  // };
+
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   console.log('Form submitted:', formData);
+  // };
+
+    const handleChange = (e) => {
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-  };
+   const services = [
+    'Product Design & Development', 'Advanced Simulation (FEA/CFD)', 'Digital Twin Solutions',
+    'AI-Powered Analysis', 'Prototyping & Testing', 'Consulting Services'
+  ];
+
 
   return (
-    <section className="py-16 sm:py-20 bg-gradient-to-r from-blue-600 to-purple-600">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div className='flex justify-center items-center py-10 bg-gray-100'>
+     <div className="bg-white rounded-3xl p-10 shadow-2xl w-[100%] md:w-[70%] ">
+              <h2 className="text-4xl font-bold text-gray-900 mb-6">Start Your Project</h2>
+              <p className="text-gray-600 mb-8">Get a detailed proposal within 2 hours</p>
 
-        {/* Heading */}
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
-          Ready to Transform Your Engineering Vision?
-        </h2>
-        <p className="text-base sm:text-lg md:text-xl text-blue-100 mb-10 leading-relaxed">
-          Let's discuss how our expertise can accelerate your product development journey.
-        </p>
+              <div className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="relative">
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <input
+                      type="text" name="name" value={formData.name} onChange={handleChange}
+                      className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                      placeholder="Full Name" required
+                    />
+                  </div>
+                  <div className="relative">
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <input
+                      type="email" name="email" value={formData.email} onChange={handleChange}
+                      className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                      placeholder="Email Address" required
+                    />
+                  </div>
+                </div>
 
-        {/* Form Container */}
-        <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto">
-          <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="relative">
+                    <Building className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <input
+                      type="text" name="company" value={formData.company} onChange={handleChange}
+                      className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                      placeholder="Company Name"
+                    />
+                  </div>
+                  <div className="relative">
+                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <input
+                      type="tel" name="phone" value={formData.phone} onChange={handleChange}
+                      className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                      placeholder="Phone Number"
+                    />
+                  </div>
+                </div>
 
-            {/* Name & Email */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                value={formData.name}
-                onChange={handleFormChange}
-                className="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 transition"
-                required
-              />
-              <input
-                type="email"
-                name="email"
-                placeholder="Email Address"
-                value={formData.email}
-                onChange={handleFormChange}
-                className="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 transition"
-                required
-              />
+                <div className="relative">
+                  <Briefcase className="absolute left-4 top-4 w-5 h-5 text-gray-400" />
+                  <select
+                    name="service" value={formData.service} onChange={handleChange}
+                    className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                    required
+                  >
+                    <option value="">Select Service</option>
+                    {services.map((service, i) => <option key={i} value={service}>{service}</option>)}
+                  </select>
+                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                </div>
+
+                <div className="relative">
+                  <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-gray-400" />
+                  <textarea
+                    name="message" value={formData.message} onChange={handleChange} rows="5"
+                    className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none"
+                    placeholder="Tell us about your project, requirements, and goals..." required
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="group w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-5 rounded-xl text-lg font-bold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 relative overflow-hidden"
+                >
+                  <span className="relative z-10 flex items-center justify-center gap-3">
+                    <Send className="w-5 h-5" />
+                    Send Project Request
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+                </button>
+
+                <div className="flex justify-center items-center gap-6 pt-4 text-sm text-gray-500">
+                  <div className="flex items-center gap-2">
+                    <Shield className="w-4 h-4 text-green-500" />
+                    <span>Secure & Confidential</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-blue-500" />
+                    <span>2-Hour Response</span>
+                  </div>
+                </div>
+              </div>
             </div>
-
-            {/* Company & Service */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              <input
-                type="text"
-                name="company"
-                placeholder="Company Name"
-                value={formData.company}
-                onChange={handleFormChange}
-                className="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 transition"
-              />
-              <select
-                name="service"
-                value={formData.service}
-                onChange={handleFormChange}
-                className="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 transition"
-              >
-                <option value="" className="text-gray-900">Select Service</option>
-                <option value="cad" className="text-gray-900">3D CAD Design</option>
-                <option value="cae" className="text-gray-900">CAE Simulation</option>
-                <option value="prototyping" className="text-gray-900">Rapid Prototyping</option>
-                <option value="development" className="text-gray-900">Product Development</option>
-              </select>
             </div>
-
-            {/* Message */}
-            <textarea
-              name="message"
-              placeholder="Tell us about your project..."
-              value={formData.message}
-              onChange={handleFormChange}
-              rows={4}
-              className="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 resize-none transition"
-              required
-            />
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              className="w-full bg-white text-blue-600 px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
-            >
-              Start Your Project
-              <ArrowRight className="w-5 h-5" />
-            </button>
-          </form>
-
-          {/* Contact Info */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-white text-sm sm:text-base">
-            <div className="flex items-center justify-center gap-2">
-              <Phone className="w-5 h-5" />
-              <span>+1 (555) 123-4567</span>
-            </div>
-            <div className="flex items-center justify-center gap-2">
-              <Mail className="w-5 h-5" />
-              <span>info@hansolsimutech.com</span>
-            </div>
-            <div className="flex items-center justify-center gap-2">
-              <Calendar className="w-5 h-5" />
-              <span>Schedule Consultation</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 };
 
